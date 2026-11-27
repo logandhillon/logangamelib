@@ -1,20 +1,67 @@
 plugins {
-    id 'java'
+    id 'base'
 }
 
 group = 'com.logandhillon'
-version = '1.0-SNAPSHOT'
+version = providers.gradleProperty('releaseVersion').getOrElse('1.0-SNAPSHOT')
 
-repositories {
-    mavenCentral()
+allprojects {
+    group = rootProject.group
+    version = rootProject.version
+
+    repositories {
+        mavenCentral()
+    }
 }
 
-dependencies {
-    testImplementation platform('org.junit:junit-bom:6.0.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
 
-test {
-    useJUnitPlatform()
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+        withSourcesJar()
+        withJavadocJar()
+    }
+
+    dependencies {
+        testImplementation platform('org.junit:junit-bom:6.0.0')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                from components.java
+                artifactId = project.name == 'core' ? 'logangamelib' : 'logangamelib-javafx'
+            }
+        }
+
+        def repositoryUrl = providers.gradleProperty('mavenRepositoryUrl')
+        if (repositoryUrl.isPresent()) {
+            repositories {
+                maven {
+                    name = 'release'
+                    url = uri(repositoryUrl.get())
+
+                    def repositoryUsername = providers.gradleProperty('mavenRepositoryUsername')
+                            .orElse(providers.environmentVariable('MAVEN_USERNAME')).getOrNull()
+                    def repositoryPassword = providers.gradleProperty('mavenRepositoryPassword')
+                            .orElse(providers.environmentVariable('MAVEN_PASSWORD')).getOrNull()
+                    if (repositoryUsername != null && repositoryPassword != null) {
+                        credentials {
+                            username = repositoryUsername
+                            password = repositoryPassword
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

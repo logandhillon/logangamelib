@@ -1,1 +1,3 @@
 rootProject.name = 'logangamelib'
+
+include 'core', 'javafx'

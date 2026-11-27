@@ -1,0 +1,28 @@
+def osName = System.getProperty('os.name').toLowerCase()
+def osArch = System.getProperty('os.arch').toLowerCase()
+def javafxPlatform
+
+if (osName.contains('mac')) {
+    javafxPlatform = osArch.contains('aarch64') || osArch.contains('arm64') ? 'mac-aarch64' : 'mac'
+} else if (osName.contains('linux')) {
+    javafxPlatform = osArch.contains('aarch64') || osArch.contains('arm64') ? 'linux-aarch64' : 'linux'
+} else if (osName.contains('windows')) {
+    javafxPlatform = 'win'
+} else {
+    throw new GradleException("Unsupported JavaFX build platform: ${osName} ${osArch}")
+}
+
+dependencies {
+    api project(':core')
+
+    implementation 'org.apache.logging.log4j:log4j-api:2.24.3'
+    implementation 'org.apache.logging.log4j:log4j-core:2.24.3'
+
+    compileOnly "org.openjfx:javafx-base:21.0.4:${javafxPlatform}"
+    compileOnly "org.openjfx:javafx-graphics:21.0.4:${javafxPlatform}"
+    compileOnly "org.openjfx:javafx-controls:21.0.4:${javafxPlatform}"
+    compileOnly "org.openjfx:javafx-media:21.0.4:${javafxPlatform}"
+    compileOnly 'org.jspecify:jspecify:1.0.0'
+    compileOnly 'org.projectlombok:lombok:1.18.36'
+    annotationProcessor 'org.projectlombok:lombok:1.18.36'
+}
