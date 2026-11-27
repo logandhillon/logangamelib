@@ -1,7 +1,5 @@
 package com.logandhillon.logangamelib.api.scene;
 
-import com.logandhillon.logangamelib.api.scene.SceneFactory;
-
 /**
  * A running scene created by a platform backend. Access backend-specific interface using {@link #surface()}.
  *

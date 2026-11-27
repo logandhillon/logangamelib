@@ -1,7 +1,6 @@
 package com.logandhillon.logangamelib.api.input;
 
 import com.logandhillon.logangamelib.api.event.Event;
-import com.logandhillon.logangamelib.api.input.KeyCode;
 
 /**
  * A type of {@link Event} for keyboard input, i.e. a key being pressed or released.

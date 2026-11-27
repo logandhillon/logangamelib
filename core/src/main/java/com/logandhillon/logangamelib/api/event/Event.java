@@ -1,7 +1,5 @@
 package com.logandhillon.logangamelib.api.event;
 
-import com.logandhillon.logangamelib.api.event.EventHandler;
-
 /**
  * An event is an interface for any propagated system that may be consumed as is it passed to event handlers.
  *

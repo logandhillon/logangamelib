@@ -1,7 +1,5 @@
 package com.logandhillon.logangamelib.api.render;
 
-import com.logandhillon.logangamelib.api.render.TextureAssets;
-
 /**
  * A texture is a map of external pixels to the engine's graphics buffer. (aka. an image)
  * <p>

@@ -1,7 +1,5 @@
 package com.logandhillon.logangamelib.engine;
 
-import com.logandhillon.logangamelib.engine.LGLGameHandler;
-
 /**
  * @author Logan Dhillon
  */

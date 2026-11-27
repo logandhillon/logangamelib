@@ -2,8 +2,6 @@ package com.logandhillon.logangamelib.api.input;
 
 import com.logandhillon.logangamelib.api.event.EventHandler;
 import com.logandhillon.logangamelib.api.event.Subscription;
-import com.logandhillon.logangamelib.api.input.KeyboardEvent;
-import com.logandhillon.logangamelib.api.input.MouseClickEvent;
 import com.logandhillon.logangamelib.scene.GameScene;
 
 /**

@@ -1,7 +1,6 @@
 package com.logandhillon.logangamelib.api.input;
 
 import com.logandhillon.logangamelib.api.event.Event;
-import com.logandhillon.logangamelib.api.input.KeyCode;
 import com.logandhillon.logangamelib.math.Vec2f;
 
 /**
