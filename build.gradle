@@ -25,15 +25,30 @@ subprojects {
         withJavadocJar()
     }
 
+    configurations {
+        mockitoAgent
+    }
+
     dependencies {
         testImplementation platform('org.junit:junit-bom:6.0.0')
         testImplementation 'org.junit.jupiter:junit-jupiter'
         testImplementation 'org.mockito:mockito-core:5.25.0'
+        mockitoAgent('org.mockito:mockito-core:5.25.0') {
+            transitive = false
+        }
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
 
     test {
         useJUnitPlatform()
+    }
+
+    tasks {
+        test {
+            jvmArgumentProviders.add(objects.newInstance(MockitoAgentProvider).tap {
+                agentJar.from(configurations.mockitoAgent)
+            })
+        }
     }
 
     publishing {
@@ -64,5 +79,16 @@ subprojects {
                 }
             }
         }
+    }
+}
+
+abstract class MockitoAgentProvider implements CommandLineArgumentProvider {
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getAgentJar()
+
+    @Override
+    Iterable<String> asArguments() {
+        ["-javaagent:${agentJar.asPath}"]
     }
 }
