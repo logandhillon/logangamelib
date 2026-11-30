@@ -1,14 +1,17 @@
 package com.logandhillon.logangamelib.scene;
 
+import com.logandhillon.logangamelib.api.input.InputHandler;
+import com.logandhillon.logangamelib.entity.Entity;
 import com.logandhillon.logangamelib.entity.physics.CollisionEntity;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Answers.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.withSettings;
 
 /**
  * @author Logan Dhillon
@@ -17,15 +20,40 @@ class GameSceneTest {
     private static class TestScene extends GameScene<Object> {}
 
     @Nested
+    class Lifecycle {
+        @Test
+        void shouldFail_whenSceneStartedTwice() {
+            var scene = new TestScene();
+            var input = mock(InputHandler.class);
+            scene.start(input);
+
+            assertThrows(IllegalStateException.class, () -> scene.start(input), "game scene cannot be started twice");
+        }
+
+        @Test
+        void shouldCloseSceneComponents_whenSceneStopped() {
+            var scene = new TestScene();
+            var input = mock(InputHandler.class);
+            scene.stop();
+
+            assertThrows(IllegalStateException.class, () -> scene.start(input), "scene cannot start after stopping");
+            assertThrows(
+                    IllegalStateException.class, () -> scene.addEntity(mock(Entity.class)),
+                    "cannot add entity to closed scene");
+            assertThrows(IllegalStateException.class, scene::input, "scene input handler doesn't exist after closing");
+        }
+    }
+
+    @Nested
     class Collisions {
         /**
          * Creates a 10 sq unit collision entity
          */
         private CollisionEntity box(float x, float y) {
-            return Mockito.mock(
-                    CollisionEntity.class, Mockito.withSettings()
-                                                  .useConstructor(x, y, 10f, 10f)
-                                                  .defaultAnswer(CALLS_REAL_METHODS));
+            return mock(
+                    CollisionEntity.class, withSettings()
+                            .useConstructor(x, y, 10f, 10f)
+                            .defaultAnswer(CALLS_REAL_METHODS));
         }
 
         @ParameterizedTest(name = "{3}: box at (0,0) and box at ({0},{1}) -> collides={2}")
