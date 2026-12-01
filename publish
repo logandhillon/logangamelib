@@ -1,0 +1,23 @@
+#!/bin/bash
+printf "WARN: this script is designed to work on Logan's personal machine, and requires macOS\n"
+set -euo pipefail
+
+KEY_ID="DC685D79"
+
+unset ORG_GRADLE_PROJECT_mavenCentralUsername \
+      ORG_GRADLE_PROJECT_mavenCentralPassword \
+      ORG_GRADLE_PROJECT_signingInMemoryKeyId \
+      ORG_GRADLE_PROJECT_signingInMemoryKey \
+      ORG_GRADLE_PROJECT_signingInMemoryKeyPassword \
+      SIGNING_PASS
+trap 'unset ORG_GRADLE_PROJECT_mavenCentralUsername ORG_GRADLE_PROJECT_mavenCentralPassword ORG_GRADLE_PROJECT_signingInMemoryKeyId ORG_GRADLE_PROJECT_signingInMemoryKey ORG_GRADLE_PROJECT_signingInMemoryKeyPassword SIGNING_PASS' EXIT
+
+SIGNING_PASS="$(security find-generic-password -a com.logandhillon -s signingPassword -w)"
+
+export ORG_GRADLE_PROJECT_mavenCentralUsername="$(security find-generic-password -a com.logandhillon -s mavenCentralUsername -w)"
+export ORG_GRADLE_PROJECT_mavenCentralPassword="$(security find-generic-password -a com.logandhillon -s mavenCentralPassword -w)"
+export ORG_GRADLE_PROJECT_signingInMemoryKeyId="$KEY_ID"
+export ORG_GRADLE_PROJECT_signingInMemoryKey="$(printf '%s' "$SIGNING_PASS" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --export-secret-keys --armor "$KEY_ID")"
+export ORG_GRADLE_PROJECT_signingInMemoryKeyPassword="$SIGNING_PASS"
+
+./gradlew publishToMavenCentral
