@@ -7,6 +7,21 @@ package com.logandhillon.logangamelib.io;
  */
 public interface PacketCodec<T> {
     /**
+     * Represents a no-operation codec, encoding returns no bytes and decoding returns null.
+     */
+    PacketCodec<?> NOP = new PacketCodec<>() {
+        @Override
+        public byte[] encode(Object packet) {
+            return new byte[0];
+        }
+
+        @Override
+        public Enum<?> decode(byte[] payload) {
+            return null;
+        }
+    };
+
+    /**
      * Encodes the given packet to serialized bytes.
      */
     byte[] encode(T packet);
