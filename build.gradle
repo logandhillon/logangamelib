@@ -1,5 +1,6 @@
 plugins {
     id 'base'
+    id 'com.vanniktech.maven.publish' version '0.37.0' apply false
 }
 
 group = 'com.logandhillon'
@@ -16,7 +17,7 @@ allprojects {
 
 subprojects {
     apply plugin: 'java-library'
-    apply plugin: 'maven-publish'
+    apply plugin: 'com.vanniktech.maven.publish'
 
     java {
         sourceCompatibility = JavaVersion.VERSION_21
@@ -51,32 +52,38 @@ subprojects {
         }
     }
 
-    publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                from components.java
-                artifactId = project.name == 'core' ? 'logangamelib' : 'logangamelib-javafx'
-            }
-        }
+    mavenPublishing {
+        publishToMavenCentral()
+        signAllPublications()
 
-        def repositoryUrl = providers.gradleProperty('mavenRepositoryUrl')
-        if (repositoryUrl.isPresent()) {
-            repositories {
-                maven {
-                    name = 'release'
-                    url = uri(repositoryUrl.get())
+        coordinates(
+                project.group.toString(),
+                project.name == 'core' ? 'logangamelib' : 'logangamelib-javafx',
+                project.version.toString()
+        )
 
-                    def repositoryUsername = providers.gradleProperty('mavenRepositoryUsername')
-                            .orElse(providers.environmentVariable('MAVEN_USERNAME')).getOrNull()
-                    def repositoryPassword = providers.gradleProperty('mavenRepositoryPassword')
-                            .orElse(providers.environmentVariable('MAVEN_PASSWORD')).getOrNull()
-                    if (repositoryUsername != null && repositoryPassword != null) {
-                        credentials {
-                            username = repositoryUsername
-                            password = repositoryPassword
-                        }
-                    }
+        pom {
+            name = project.name == 'core' ? 'logangamelib' : 'logangamelib-javafx'
+            description = 'A Java game engine and API.'
+            url = 'https://github.com/logandhillon/logangamelib'
+
+            licenses {
+                license {
+                    name = 'GPL-3.0-only'
+                    url = 'https://raw.githubusercontent.com/logandhillon/logangamelib/main/LICENSE'
                 }
+            }
+            developers {
+                developer {
+                    id = 'logandhillon'
+                    name = 'Logan Dhillon'
+                    url = 'https://logandhillon.com'
+                }
+            }
+            scm {
+                url = 'https://github.com/logandhillon/logangamelib'
+                connection = 'scm:git:git://github.com/logandhillon/logangamelib.git'
+                developerConnection = 'scm:git:ssh://git@github.com/logandhillon/logangamelib.git'
             }
         }
     }
