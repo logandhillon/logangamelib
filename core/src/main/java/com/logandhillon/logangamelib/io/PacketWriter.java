@@ -1,6 +1,6 @@
 package com.logandhillon.logangamelib.io;
 
-import java.io.DataOutputStream;
+import java.io.BufferedOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintWriter;
@@ -15,7 +15,7 @@ import java.io.PrintWriter;
  * @author Logan Dhillon
  */
 public class PacketWriter implements AutoCloseable {
-    private final DataOutputStream out;
+    private final BufferedOutputStream out;
 
     /**
      * Creates the internal print writer from an output stream
@@ -23,7 +23,7 @@ public class PacketWriter implements AutoCloseable {
      * @param out the output stream to write to
      */
     public PacketWriter(OutputStream out) {
-        this.out = new DataOutputStream(out);
+        this.out = new BufferedOutputStream(out);
     }
 
     /**
@@ -33,9 +33,7 @@ public class PacketWriter implements AutoCloseable {
      */
     public void send(GamePacket<?> packet) {
         try {
-            byte[] data = packet.serialize();
-            out.writeInt(data.length);
-            out.write(data);
+            out.write(packet.serialize());
             out.flush();
         } catch (IOException e) {
             throw new RuntimeException(e);
