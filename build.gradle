@@ -87,6 +87,10 @@ subprojects {
             }
         }
     }
+
+    tasks.matching { it.name == 'generateMetadataFileForMavenPublication' }.configureEach {
+        dependsOn 'plainJavadocJar'
+    }
 }
 
 abstract class MockitoAgentProvider implements CommandLineArgumentProvider {
