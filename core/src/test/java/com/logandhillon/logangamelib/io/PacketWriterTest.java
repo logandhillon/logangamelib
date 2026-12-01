@@ -15,7 +15,7 @@ class PacketWriterTest {
     @Test
     void sentPacketEqualsOriginal() {
         var stream = new ByteArrayOutputStream();
-        var packet = new FramedPacket<>(TestPacketType.TEST, new byte[]{ 0, 1, 2, 3 });
+        var packet = new FramedPacket<>(TestPacketType.HELLO, new byte[]{ 0, 1, 2, 3 });
 
         try (var writer = new PacketWriter(stream)) {
             writer.send(packet);
