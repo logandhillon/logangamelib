@@ -1,4 +1,4 @@
-package com.logandhillon.logangamelib.engine;
+package com.logandhillon.logangamelib.javafx;
 
 import com.logandhillon.logangamelib.api.audio.AudioAssets;
 import com.logandhillon.logangamelib.api.platform.Dispatcher;
@@ -6,11 +6,12 @@ import com.logandhillon.logangamelib.api.platform.Window;
 import com.logandhillon.logangamelib.api.render.TextureAssets;
 import com.logandhillon.logangamelib.api.scene.SceneFactory;
 import com.logandhillon.logangamelib.api.scene.SceneHandle;
+import com.logandhillon.logangamelib.engine.GameMeta;
+import com.logandhillon.logangamelib.engine.LGLContext;
+import com.logandhillon.logangamelib.engine.LGLGameHandler;
+import com.logandhillon.logangamelib.engine.LGLInitializationException;
 import com.logandhillon.logangamelib.entity.ui.SplashScreenEntity;
 import com.logandhillon.logangamelib.io.PathManager;
-import com.logandhillon.logangamelib.javafx.FXAudioLoader;
-import com.logandhillon.logangamelib.javafx.FXSceneFactory;
-import com.logandhillon.logangamelib.javafx.FXTextureLoader;
 import com.logandhillon.logangamelib.resource.base.Colors;
 import com.logandhillon.logangamelib.scene.GameScene;
 import javafx.animation.FadeTransition;

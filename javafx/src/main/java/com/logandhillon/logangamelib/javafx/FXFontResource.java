@@ -1,5 +1,6 @@
-package com.logandhillon.logangamelib.resource;
+package com.logandhillon.logangamelib.javafx;
 
+import com.logandhillon.logangamelib.resource.FontResource;
 import javafx.scene.text.Font;
 
 import java.io.IOException;
