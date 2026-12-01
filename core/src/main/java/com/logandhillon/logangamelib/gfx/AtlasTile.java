@@ -9,9 +9,9 @@ import com.logandhillon.logangamelib.api.render.Renderer;
  * @author Logan Dhillon
  */
 public class AtlasTile {
-    private final TextureAtlas atlas;
-    private final int          row;
-    private final int          col;
+    protected final TextureAtlas atlas;
+    protected final int          row;
+    protected final int          col;
 
     /**
      * Creates a new atlas tile
