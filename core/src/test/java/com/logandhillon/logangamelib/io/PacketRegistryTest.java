@@ -13,8 +13,8 @@ public class PacketRegistryTest {
             .setCodec(
                     TestPacketType.MSG, new PacketCodec<String>() {
                         @Override
-                        public byte[] encode(String packet) {
-                            return packet.getBytes(StandardCharsets.UTF_8);
+                        public byte[] encode(String content) {
+                            return content.getBytes(StandardCharsets.UTF_8);
                         }
 
                         @Override

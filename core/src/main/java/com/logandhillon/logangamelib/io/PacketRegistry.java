@@ -12,11 +12,16 @@ import java.util.Objects;
  * @author Logan Dhillon
  */
 public final class PacketRegistry<E extends Enum<E>> {
-    private static final int MAX_PACKET_TYPES = 256;
+    private static final int MAX_PACKET_TYPES = 256; // 1 byte
 
     private final E[]              enumById;
     private final PacketCodec<?>[] codecsByOrdinal;
 
+    /**
+     * Creates a new packet registry for the given types.
+     *
+     * @param types enum class defining packet types
+     */
     @SuppressWarnings("unchecked")
     public PacketRegistry(@NonNull Class<E> types) {
         E[] constants = types.getEnumConstants();
@@ -32,22 +37,58 @@ public final class PacketRegistry<E extends Enum<E>> {
         this.codecsByOrdinal = new PacketCodec<?>[constants.length];
     }
 
-    public <T> PacketRegistry<E> register(@NonNull E type, @NonNull PacketCodec<T> codec) {
+    /**
+     * Sets the codec for an existing packet type.
+     *
+     * @param type  enum packet type to bind codec to
+     * @param codec packet codec
+     * @param <T>   payload type
+     *
+     * @return this registry to allow chained operations
+     */
+    public <T> PacketRegistry<E> setCodec(@NonNull E type, @NonNull PacketCodec<T> codec) {
         codecsByOrdinal[type.ordinal()] = codec;
         return this;
     }
 
-    public <T> FramedPacket<E> toFramedPacket(E type, T message) {
+    /**
+     * Encodes a packet type and payload into a framed packet, ready to be sent.
+     *
+     * @param type    packet type
+     * @param payload packet payload
+     * @param <T>     payload type
+     *
+     * @return framed packet
+     */
+    public <T> FramedPacket<E> encode(E type, T payload) {
         PacketCodec<T> codec = codecFor(type);
-        return new FramedPacket<>(type, codec.encode(message));
+        return new FramedPacket<>(type, codec.encode(payload));
     }
 
-    public <T> T decodePayload(E type, byte[] payload) {
-        PacketCodec<T> codec = codecFor(type);
-        return codec.decode(payload);
+    /**
+     * Decodes the payload of a framed packet using the registered coded (or {@link PacketCodec#NOP} if not bound)
+     *
+     * @param packet framed packet to decode
+     * @param <T>    type of payload
+     *
+     * @return payload of framed packet
+     */
+    public <T> T decode(FramedPacket<E> packet) {
+        PacketCodec<T> codec = codecFor(packet.type());
+        return codec.decode(packet.payload());
     }
 
-    public FramedPacket<E> parseFrame(byte @NonNull [] frame) {
+    /**
+     * Parses a wire frame into a framed packet.
+     *
+     * @param frame wire frame/serialized packet
+     *
+     * @return framed packet containing type and payload
+     *
+     * @throws IllegalArgumentException if frame is invalid, payload length doesn't match frame, or packet type doesn't
+     *                                  exist.
+     */
+    public FramedPacket<E> parse(byte @NonNull [] frame) {
         if (frame.length < 5) throw new IllegalArgumentException("Frame too short: " + frame.length + " bytes");
 
         int payloadLength = ((frame[0] & 0xFF) << 24)
@@ -69,6 +110,14 @@ public final class PacketRegistry<E extends Enum<E>> {
         return new FramedPacket<>(type, payload);
     }
 
+    /**
+     * Gets the codec for a given packet type
+     *
+     * @param type enum packet type
+     * @param <T>  type of payload
+     *
+     * @return codec for packet type
+     */
     @SuppressWarnings("unchecked")
     private <T> PacketCodec<T> codecFor(@NonNull E type) {
         return (PacketCodec<T>)Objects.requireNonNullElse(codecsByOrdinal[type.ordinal()], PacketCodec.NOP);

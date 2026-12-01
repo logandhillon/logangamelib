@@ -3,6 +3,8 @@ package com.logandhillon.logangamelib.io;
 /**
  * Represents the encoding and decoding process for an IO packet.
  *
+ * @param <T> payload type
+ *
  * @author Logan Dhillon
  */
 public interface PacketCodec<T> {
@@ -11,7 +13,7 @@ public interface PacketCodec<T> {
      */
     PacketCodec<?> NOP = new PacketCodec<>() {
         @Override
-        public byte[] encode(Object packet) {
+        public byte[] encode(Object content) {
             return new byte[0];
         }
 
@@ -24,7 +26,7 @@ public interface PacketCodec<T> {
     /**
      * Encodes the given packet to serialized bytes.
      */
-    byte[] encode(T packet);
+    byte[] encode(T content);
 
     /**
      * Decodes serial bytes to an ordered packet.
