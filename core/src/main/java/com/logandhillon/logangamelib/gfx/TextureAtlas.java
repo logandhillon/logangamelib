@@ -6,8 +6,8 @@ import com.logandhillon.logangamelib.api.render.Texture;
 import com.logandhillon.logangamelib.api.render.TextureAssets;
 import com.logandhillon.logangamelib.resource.TextResource;
 import lombok.Getter;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -23,7 +23,7 @@ import java.util.Map;
  * @author Logan Dhillon
  */
 public class TextureAtlas {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(TextureAtlas.class);
+    private static final Logger LOG = LogManager.getLogger(TextureAtlas.class);
 
     /**
      * Stores all loaded textures in runtime, so they can be accessed via the {@link TextureAtlas#path} at {@code O(1)}

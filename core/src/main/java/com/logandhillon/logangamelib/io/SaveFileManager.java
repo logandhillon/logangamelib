@@ -3,8 +3,8 @@ package com.logandhillon.logangamelib.io;
 import com.google.protobuf.Message;
 import com.google.protobuf.Parser;
 import com.logandhillon.logangamelib.engine.LGLContext;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -17,7 +17,7 @@ import java.io.IOException;
  * @author Logan Dhillon
  */
 public abstract class SaveFileManager<M extends Message> {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(SaveFileManager.class);
+    private static final Logger LOG = LogManager.getLogger(SaveFileManager.class);
 
     private final File      file;
     private final String    prefix;

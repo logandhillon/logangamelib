@@ -4,8 +4,8 @@ import com.logandhillon.logangamelib.api.input.MouseClickEvent;
 import com.logandhillon.logangamelib.entity.Clickable;
 import com.logandhillon.logangamelib.entity.Entity;
 import com.logandhillon.logangamelib.math.Vec2f;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 
 import java.util.HashMap;
 
@@ -21,7 +21,7 @@ import java.util.HashMap;
  * @see Clickable
  */
 public abstract class UIScene<H> extends GameScene<H> {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(UIScene.class);
+    private static final Logger LOG = LogManager.getLogger(UIScene.class);
 
     private final HashMap<Clickable, ClickableFlags> clickables       = new HashMap<>();
     private       Clickable[]                        cachedClickables = new Clickable[0];

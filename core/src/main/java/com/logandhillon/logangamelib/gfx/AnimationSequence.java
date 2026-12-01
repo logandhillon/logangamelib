@@ -2,14 +2,14 @@ package com.logandhillon.logangamelib.gfx;
 
 import com.logandhillon.logangamelib.api.render.Color;
 import com.logandhillon.logangamelib.api.render.Renderer;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 
 /**
  * @author Logan Dhillon
  */
 public class AnimationSequence {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(AnimationSequence.class);
+    private static final Logger LOG = LogManager.getLogger(AnimationSequence.class);
 
     private final int[]        frames;
     private final float        frameTime;
