@@ -1,6 +1,5 @@
 package com.logandhillon.logangamelib.io;
 
-import com.logandhillon.logangamelib.io.FramedPacketTest.TestPacketType;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
@@ -8,6 +7,8 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PacketRegistryTest {
+    enum TestPacketType { HELLO, MSG }
+
     private static final PacketRegistry<TestPacketType> PACKETS = new PacketRegistry<>(TestPacketType.class)
             .setCodec(
                     TestPacketType.MSG, new PacketCodec<String>() {

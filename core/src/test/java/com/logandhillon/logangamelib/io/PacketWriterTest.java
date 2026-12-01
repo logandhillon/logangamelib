@@ -1,6 +1,6 @@
 package com.logandhillon.logangamelib.io;
 
-import com.logandhillon.logangamelib.io.FramedPacketTest.TestPacketType;
+import com.logandhillon.logangamelib.io.PacketRegistryTest.TestPacketType;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;

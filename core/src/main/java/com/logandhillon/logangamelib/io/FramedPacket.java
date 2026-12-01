@@ -1,35 +1,37 @@
 package com.logandhillon.logangamelib.io;
 
-import com.google.protobuf.Message;
-
-import java.nio.charset.StandardCharsets;
-import java.util.Objects;
+import lombok.EqualsAndHashCode;
 
 /**
- * A packet to send between the server or client that contains game-related networking data.
- *
- * @param type    the {@link T} of packet to send
- * @param payload the raw content of the packet
+ * A framed packet wraps a byte payload with a packet type and content length frame.
+ * <p>
+ * Framed packets must be instantiated through packet registries. It is recommended to use one registry for your whole
+ * game.
  *
  * @author Logan Dhillon
+ * @see PacketRegistry
  */
-public record FramedPacket<T extends Enum<T>>(T type, byte[] payload) {
+@EqualsAndHashCode
+public final class FramedPacket<T extends Enum<T>> {
+    private final T      type;
+    private final byte[] payload;
+
+    /**
+     * @param type    the {@link T} of packet to send
+     * @param payload the raw content of the packet
+     */
+    FramedPacket(T type, byte[] payload) {
+        this.type = type;
+        this.payload = payload;
+    }
+
     /**
      * Creates a packet with a null payload.
      *
      * @param type the type of packet to send.
      */
-    public FramedPacket(T type) {
+    FramedPacket(T type) {
         this(type, new byte[0]);
-    }
-
-    @Deprecated
-    public FramedPacket(T type, String payload) {
-        this(type, payload.getBytes(StandardCharsets.UTF_8));
-    }
-
-    public FramedPacket(T type, Message proto) {
-        this(type, proto.toByteArray());
     }
 
     /**
@@ -60,41 +62,18 @@ public record FramedPacket<T extends Enum<T>>(T type, byte[] payload) {
         return out;
     }
 
-    /**
-     * Deserializes a length-prefixed byte array to a {@link FramedPacket}.
-     *
-     * @param data the raw packet content as a byte array
-     *
-     * @return the deserialized game packet
-     */
-    public static <E extends Enum<E>> FramedPacket<E> deserialize(byte[] data, Class<E> enumClass) {
-        // packet is missing data
-        if (data.length < 5) return null;
-
-        // read payload length
-        int payloadLength = ((data[0] & 0xFF) << 24) |
-                            ((data[1] & 0xFF) << 16) |
-                            ((data[2] & 0xFF) << 8) |
-                            (data[3] & 0xFF);
-
-        // payload length does not match expected length
-        if (payloadLength != data.length - 4) return null;
-
-        E[] constants = enumClass.getEnumConstants();
-        int typeIndex = data[4];
-
-        // packet type out of range
-        if (typeIndex < 0 || typeIndex >= constants.length) return null;
-
-        byte[] payload = new byte[payloadLength - 1];
-        System.arraycopy(data, 5, payload, 0, payload.length);
-        return new FramedPacket<>(constants[typeIndex], payload);
+    @Override
+    public String toString() {
+        return "FramedPacket[" +
+               "type=" + type + ", " +
+               "payload=(" + payload.length + " bytes)]";
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        FramedPacket<?> that = (FramedPacket<?>)o;
-        return Objects.equals(type, that.type) && Objects.deepEquals(payload, that.payload);
+    public T type() {
+        return type;
+    }
+
+    public byte[] payload() {
+        return payload;
     }
 }
