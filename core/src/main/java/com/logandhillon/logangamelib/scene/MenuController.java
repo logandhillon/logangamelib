@@ -62,7 +62,7 @@ public class MenuController<T extends DynamicButtonEntity & MenuButton> extends 
     /**
      * Handles key presses from logangamelib, used to change the actively selected button or press it.
      *
-     * @apiNote only runs if isActive returns true
+     * <p>Note: only runs if {@link #active} returns true
      */
     public void onKeyPressed(KeyboardEvent e) {
         if (!active.get()) return;
