@@ -29,9 +29,9 @@ public class PacketWriter implements AutoCloseable {
     /**
      * Serializes and writes a packet to the output stream, effectively "sending" it.
      *
-     * @param packet the {@link GamePacket} to send.
+     * @param packet the {@link FramedPacket} to send.
      */
-    public void send(GamePacket<?> packet) {
+    public void send(FramedPacket<?> packet) {
         try {
             out.write(packet.serialize());
             out.flush();
@@ -46,7 +46,7 @@ public class PacketWriter implements AutoCloseable {
      * @param type the packet type to send
      */
     public <T extends Enum<T>> void send(T type) {
-        send(new GamePacket<>(type));
+        send(new FramedPacket<>(type));
     }
 
     /**

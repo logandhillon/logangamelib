@@ -1,8 +1,6 @@
 package com.logandhillon.logangamelib.io;
 
 import com.google.protobuf.Message;
-import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
@@ -15,24 +13,22 @@ import java.util.Objects;
  *
  * @author Logan Dhillon
  */
-public record GamePacket<T extends Enum<T>>(T type, byte[] payload) {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(GamePacket.class);
-
+public record FramedPacket<T extends Enum<T>>(T type, byte[] payload) {
     /**
      * Creates a packet with a null payload.
      *
      * @param type the type of packet to send.
      */
-    public GamePacket(T type) {
+    public FramedPacket(T type) {
         this(type, new byte[0]);
     }
 
     @Deprecated
-    public GamePacket(T type, String payload) {
+    public FramedPacket(T type, String payload) {
         this(type, payload.getBytes(StandardCharsets.UTF_8));
     }
 
-    public GamePacket(T type, Message proto) {
+    public FramedPacket(T type, Message proto) {
         this(type, proto.toByteArray());
     }
 
@@ -55,6 +51,7 @@ public record GamePacket<T extends Enum<T>>(T type, byte[] payload) {
         out[3] = (byte)(payloadLength & 0xFF);
 
         // write type
+        // TODO: this only works for enums with ≤256 constants, change packet type system
         out[4] = (byte)type.ordinal();
 
         // write payload
@@ -64,17 +61,15 @@ public record GamePacket<T extends Enum<T>>(T type, byte[] payload) {
     }
 
     /**
-     * Deserializes a length-prefixed byte array to a {@link GamePacket}.
+     * Deserializes a length-prefixed byte array to a {@link FramedPacket}.
      *
      * @param data the raw packet content as a byte array
      *
      * @return the deserialized game packet
      */
-    public static <E extends Enum<E>> GamePacket<E> deserialize(byte[] data, Class<E> enumClass) {
-        if (data.length < 5) {
-            LOG.warn("Failed to deserialize packet: not enough data");
-            return null;
-        }
+    public static <E extends Enum<E>> FramedPacket<E> deserialize(byte[] data, Class<E> enumClass) {
+        // packet is missing data
+        if (data.length < 5) return null;
 
         // read payload length
         int payloadLength = ((data[0] & 0xFF) << 24) |
@@ -82,27 +77,24 @@ public record GamePacket<T extends Enum<T>>(T type, byte[] payload) {
                             ((data[2] & 0xFF) << 8) |
                             (data[3] & 0xFF);
 
-        if (payloadLength != data.length - 4) {
-            LOG.warn("Failed to deserialize packet: length mismatch");
-            return null;
-        }
+        // payload length does not match expected length
+        if (payloadLength != data.length - 4) return null;
 
         E[] constants = enumClass.getEnumConstants();
         int typeIndex = data[4];
-        if (typeIndex < 0 || typeIndex >= constants.length) {
-            LOG.warn("Failed to deserialize packet, TYPE {} does not exist", typeIndex);
-            return null;
-        }
+
+        // packet type out of range
+        if (typeIndex < 0 || typeIndex >= constants.length) return null;
 
         byte[] payload = new byte[payloadLength - 1];
         System.arraycopy(data, 5, payload, 0, payload.length);
-        return new GamePacket<>(constants[typeIndex], payload);
+        return new FramedPacket<>(constants[typeIndex], payload);
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        GamePacket<?> that = (GamePacket<?>)o;
+        FramedPacket<?> that = (FramedPacket<?>)o;
         return Objects.equals(type, that.type) && Objects.deepEquals(payload, that.payload);
     }
 }
