@@ -1,28 +1,24 @@
 package com.logandhillon.logangamelib.io;
 
-import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
-
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.io.PrintWriter;
 
 /**
  * A packet writer writes length-prefixed byte arrays to an output stream.
  * <p>
- * Packets are serialized by the caller before being passed to {@link PacketWriter#send(byte[])}.
+ * Packets are serialized by the caller before being written to the output stream.
  * <p>
- * This class it {@link AutoCloseable}, and should be used with a try-with-resources statement.
+ * This class is {@link AutoCloseable}, and should be used with a try-with-resources statement.
  *
  * @author Logan Dhillon
  */
 public class PacketWriter implements AutoCloseable {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(PacketWriter.class);
-
     private final DataOutputStream out;
 
     /**
-     * Creates the internal data stream from an output stream
+     * Creates the internal print writer from an output stream
      *
      * @param out the output stream to write to
      */
@@ -31,13 +27,13 @@ public class PacketWriter implements AutoCloseable {
     }
 
     /**
-     * Writes a serialized packet to the output stream, effectively "sending" it.
+     * Serializes and writes a packet to the output stream, effectively "sending" it.
      *
-     * @param data the serialized packet to send.
+     * @param packet the {@link GamePacket} to send.
      */
-    public void send(byte[] data) {
-        LOG.debug("Sending packet ({} bytes)", data.length);
+    public void send(GamePacket<?> packet) {
         try {
+            byte[] data = packet.serialize();
             out.writeInt(data.length);
             out.write(data);
             out.flush();
@@ -47,7 +43,16 @@ public class PacketWriter implements AutoCloseable {
     }
 
     /**
-     * Closes the internal data stream.
+     * Builds a new NULL packet using the specified type and sends it.
+     *
+     * @param type the packet type to send
+     */
+    public <T extends Enum<T>> void send(T type) {
+        send(new GamePacket<>(type));
+    }
+
+    /**
+     * Closes the internal {@link PrintWriter}.
      */
     @Override
     public void close() {
