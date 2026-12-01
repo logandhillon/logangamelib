@@ -3,21 +3,21 @@ package com.logandhillon.logangamelib.engine;
 import com.logandhillon.logangamelib.api.render.Texture;
 import com.logandhillon.logangamelib.resource.FontResource;
 import lombok.Builder;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 
 @Builder
 public class GameMeta {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(GameMeta.class);
+    private static final Logger LOG = LogManager.getLogger(GameMeta.class);
 
     private static final String DEFAULT_GAME_NAME = "My logangamelib game";
 
     private static GameMeta instance;
 
     @Builder.Default
-    public final String         gameName = DEFAULT_GAME_NAME;
+    public final String       gameName = DEFAULT_GAME_NAME;
     public final FontResource defaultFont;
-    public final Texture        splashIcon;
+    public final Texture      splashIcon;
 
     public static GameMeta get() {
         if (instance == null) throw new IllegalStateException("GameMeta not registered");

@@ -3,8 +3,8 @@ package com.logandhillon.logangamelib.entity.ui;
 import com.logandhillon.logangamelib.api.event.EventHandler;
 import com.logandhillon.logangamelib.api.input.MouseClickEvent;
 import lombok.Getter;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 
 /**
  * A dynamic button is the same as a regular {@link ButtonEntity}, except that it has TWO styles: the default style, and
@@ -13,7 +13,7 @@ import org.apache.logging.log4j.core.LoggerContext;
  * @author Logan Dhillon
  */
 public class DynamicButtonEntity extends ButtonEntity {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(DynamicButtonEntity.class);
+    private static final Logger LOG = LogManager.getLogger(DynamicButtonEntity.class);
 
     private final Style defaultStyle;
     private final Style activeStyle;

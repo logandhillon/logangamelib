@@ -4,8 +4,8 @@ import com.logandhillon.logangamelib.api.render.Texture;
 import javafx.scene.image.Image;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 
 import java.util.HashMap;
 
@@ -16,7 +16,7 @@ import java.util.HashMap;
  * @see FXRenderer
  */
 record FXTexture(Image image) implements Texture {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(FXTexture.class);
+    private static final Logger LOG = LogManager.getLogger(FXTexture.class);
 
     /**
      * A hash-based cache of all recoloured images, mapped to their {@link Object#hashCode()} (from the image + the

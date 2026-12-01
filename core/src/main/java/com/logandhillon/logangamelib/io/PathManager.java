@@ -1,8 +1,8 @@
 package com.logandhillon.logangamelib.io;
 
 import com.logandhillon.logangamelib.engine.LGLGameHandler;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 
 import java.io.File;
 import java.io.IOException;
@@ -18,27 +18,24 @@ import java.util.Optional;
  * @author Logan Dhillon
  */
 public class PathManager {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(PathManager.class);
+    private static final Logger LOG = LogManager.getLogger(PathManager.class);
 
     private final Path base;
 
     /**
      * Creates a new path manager given a specified game handler
+     * <p>
+     * <b>Note:</b> sys:LGL_BASE_PATH (system property) must be set!
      *
      * @param game game handler
-     *
-     * <p><b>Note:</b> sys:LGL_BASE_PATH (system property) must be set!
      */
     public PathManager(LGLGameHandler<?> game) {
-        String rawPath = System.getProperty("LGL_BASE_PATH");
-        if (rawPath == null || rawPath.isBlank()) {
+        String rawPath = System.getProperty("LGL_BASE_PATH"); if (rawPath == null || rawPath.isBlank()) {
             throw new IllegalStateException("LGL_BASE_PATH is not set!");
         }
 
         // Expand ${user.home} and trim quotes/spaces
-        String expandedPath = rawPath.replace("${user.home}", System.getProperty("user.home"))
-                                     .replace("\"", "")
-                                     .trim();
+        String expandedPath = rawPath.replace("${user.home}", System.getProperty("user.home")).replace("\"", "").trim();
 
         Path path = tryCreatePath(expandedPath).orElseThrow(
                 () -> new IllegalStateException("Failed to create or access LGL_BASE_PATH: " + expandedPath));
@@ -48,8 +45,7 @@ public class PathManager {
         try {
             Files.createDirectories(path);
         } catch (IOException e) {
-            LOG.fatal("Failed to create logangamelib base directories");
-            throw new RuntimeException(e);
+            LOG.fatal("Failed to create logangamelib base directories"); throw new RuntimeException(e);
         }
 
         // Safe base path per game
@@ -101,9 +97,7 @@ public class PathManager {
         if (path == null || path.isEmpty()) return Optional.empty();
 
         try {
-            Path p = Paths.get(path);
-            Files.createDirectories(p);
-            return Optional.of(p);
+            Path p = Paths.get(path); Files.createDirectories(p); return Optional.of(p);
         } catch (InvalidPathException | IOException e) {
             return Optional.empty();
         }
@@ -115,6 +109,7 @@ public class PathManager {
      * @param pathname name of file to get
      *
      * @return {@link File} object with a valid path
+     *
      * @see PathManager#resolve(String)
      */
     public File getFile(String pathname) {

@@ -23,8 +23,8 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import lombok.Getter;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.core.LoggerContext;
 import org.jspecify.annotations.NonNull;
 
 import java.lang.reflect.InvocationTargetException;
@@ -39,7 +39,7 @@ import java.util.function.Supplier;
  * @author Logan Dhillon
  */
 public abstract class FXGameHandler<H extends FXGameHandler<H>> extends Application implements LGLGameHandler<H> {
-    private static final Logger LOG = LoggerContext.getContext().getLogger(FXGameHandler.class);
+    private static final Logger LOG = LogManager.getLogger(FXGameHandler.class);
 
     private static final int FADE_TIME = 200;
 
