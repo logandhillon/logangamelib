@@ -5,6 +5,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.LoggerContext;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 
 /**
  * A packet to send between the server or client that contains game-related networking data.
@@ -96,5 +97,12 @@ public record GamePacket<T extends Enum<T>>(T type, byte[] payload) {
         byte[] payload = new byte[payloadLength - 1];
         System.arraycopy(data, 5, payload, 0, payload.length);
         return new GamePacket<>(constants[typeIndex], payload);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        GamePacket<?> that = (GamePacket<?>)o;
+        return Objects.equals(type, that.type) && Objects.deepEquals(payload, that.payload);
     }
 }
