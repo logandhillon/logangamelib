@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
  * @see PacketRegistry
  */
 @EqualsAndHashCode
-public final class FramedPacket<T extends Enum<T>> {
+public class FramedPacket<T extends Enum<T>> {
     private final T      type;
     private final byte[] payload;
 
