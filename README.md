@@ -36,8 +36,8 @@ dependencyResolutionManagement {
 ```groovy
 // build.gradle
 dependencies {
-    implementation('com.github.logandhillon.logangamelib:logangamelib:<version>') // logangamelib API
-    implementation('com.github.logandhillon.logangamelib:logangamelib-javafx:<version>') // JavaFX backend
+    implementation('com.github.logandhillon:logangamelib:<version>') // logangamelib API
+    implementation('com.github.logandhillon:logangamelib-javafx:<version>') // JavaFX backend
 }
 ```
 
