@@ -6,7 +6,6 @@ import javafx.scene.text.Font;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
-import java.util.function.Function;
 
 /**
  * @author Logan Dhillon
@@ -20,12 +19,11 @@ public class FXFontResource implements FontResource {
     /**
      * Creates a font loader that returns the family name when calling {@link FXFontResource#load()}
      *
-     * @param resourceLoader function that takes the path to a resource and returns an input stream for that resource.
-     *                       (e.g. {@link Class#getResourceAsStream(String)})
-     * @param parent         the name of the parent folder containing all the font files
-     * @param files          the file names of the fonts to load. these fonts should be of the same family.
+     * @param parent the name of the parent folder containing all the font files
+     * @param files  the file names of the fonts to load. these fonts should be of the same family.
      */
-    public FXFontResource(Function<String, InputStream> resourceLoader, String parent, String... files) {
+    public FXFontResource(String parent, String... files) {
+
         // LOAD FONT
         String folder = ROOT + parent + "/";
         String family = null;
@@ -33,7 +31,7 @@ public class FXFontResource implements FontResource {
         for (String file: files) {
             String path = folder + file;
 
-            try (InputStream font = resourceLoader.apply(path)) {
+            try (InputStream font = FXFontResource.class.getResourceAsStream(path)) {
                 if (font == null) throw new FontNotFoundException(path); // font didn't load? throw error
                 if (family == null) family = Font.loadFont(font, 0).getFamily(); // no family yet? define it
             } catch (IOException e) {
@@ -51,9 +49,8 @@ public class FXFontResource implements FontResource {
      * @return the name of the <b>FIRST-LOADED</b> font family.
      *
      * @throws FontNotFoundException if the font cannot be found
-     *                               <p><b>Note:</b> while this function will load ALL font files passed in, only the
-     *                               first one to load will return its font
-     *                               family name.
+     * <p><b>Note:</b> while this function will load ALL font files passed in, only the first one to load will return its font
+     * family name.
      */
     public String load() throws FontNotFoundException {
         return fontFamily;
