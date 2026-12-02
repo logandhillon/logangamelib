@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Technical documentation for the logangamelib Java game engine API and JavaFX integration.">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>logangamelib — Documentation</title>
+  <link rel="stylesheet" href="./dist.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "logangamelib",
+      "url": "https://github.com/logandhillon/logangamelib",
+      "applicationCategory": "DeveloperApplication",
+      "description": "A Java game engine API with a JavaFX integration.",
+      "publisher": {
+        "@type": "Person",
+        "name": "Logan Dhillon",
+        "url": "https://logandhillon.com"
+      }
+    }
+  </script>
+  <meta property="og:title" content="logangamelib — Documentation">
+  <meta property="og:description"
+        content="Technical documentation for the logangamelib Java game engine API and JavaFX integration.">
+  <meta property="og:url" content="https://github.com/logandhillon/logangamelib">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="min-h-screen bg-stone-50 text-slate-900 antialiased">
+<header class="mx-auto flex max-w-5xl flex-col items-start gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+  <a class="font-semibold tracking-tight" href="#top">logangamelib</a>
+  <nav class="flex flex-wrap gap-5 text-sm text-slate-600" aria-label="Main navigation">
+    <a class="transition hover:text-slate-950" href="./features.html">Features</a>
+    <a class="transition hover:text-slate-950" href="#modules">Modules</a>
+    <a class="transition hover:text-slate-950" href="#installation">Installation</a>
+    <a class="transition hover:text-slate-950" href="https://github.com/logandhillon/logangamelib">Source</a>
+  </nav>
+</header>
+
+<main id="top" class="mx-auto max-w-5xl px-6 sm:px-8">
+  <header class="border-b border-slate-200 py-14 sm:py-20">
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">logangamelib</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+      A modular Java game engine with a powerful entity system, scene lifecycles, IO-management, networking, efficient
+      packets, and much more.
+    </p>
+  </header>
+
+  <section id="modules" class="border-b border-slate-200 py-12 sm:py-14">
+    <h2 class="text-xl font-semibold tracking-tight">Modules</h2>
+    <div class="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-12">
+      <article>
+        <h3 class="font-mono text-sm font-medium">logangamelib</h3>
+        <p class="mt-3 text-sm leading-6 text-slate-600">
+          Core classes for scenes, entities, API contracts, resources, and game state.
+          This module does not provide a desktop window or a concrete renderer. Use it for game logic and implement or
+          select a platform backend.
+        </p>
+      </article>
+      <article>
+        <h3 class="font-mono text-sm font-medium">logangamelib-javafx</h3>
+        <p class="mt-3 text-sm leading-6 text-slate-600">
+          JavaFX application lifecycle, window and scene setup, renderer, keyboard and mouse input adapters, and texture
+          and audio loaders.
+          It depends on and exposes the core module. Use this module to run a game with JavaFX.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-b border-slate-200 py-12 sm:py-14">
+    <h2 class="text-xl font-semibold tracking-tight">Requirements</h2>
+    <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+      <div>
+        <dt class="font-medium">Java</dt>
+        <dd class="mt-1 text-slate-600">Java 21 or later.</dd>
+      </div>
+      <div>
+        <dt class="font-medium">JavaFX</dt>
+        <dd class="mt-1 text-slate-600">Required only when using
+          <code class="font-mono text-xs">logangamelib-javafx</code>. The core API does not require JavaFX.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="installation" class="py-12 sm:py-14">
+    <div>
+      <h2 class="text-xl font-semibold tracking-tight">Installation</h2>
+      <p class="mt-2 text-sm leading-6 text-slate-600">logangamelib can be added as a Java dependency from both
+        <a class="underline hover:text-black" href="https://mvnrepository.com/repos/central">Maven Central</a>
+        and <a class="underline hover:text-black" href="https://jitpack.io/#logandhillon/logangamelib">JitPack</a>.
+        Replace
+        <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">&lt;version&gt;</code> with the release you
+        want.</p>
+    </div>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <div class="min-w-0">
+        <h3 class="text-sm font-medium">Core API only</h3>
+        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-5 text-sm leading-6"><code>dependencies {
+    implementation("com.logandhillon:logangamelib:&lt;version&gt;")
+}</code></pre>
+      </div>
+      <div class="min-w-0">
+        <h3 class="text-sm font-medium">JavaFX backend</h3>
+        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-5 text-sm leading-6"><code>dependencies {
+    implementation("com.logandhillon:logangamelib-javafx:&lt;version&gt;")
+}</code></pre>
+      </div>
+    </div>
+    <p class="mt-4 text-sm leading-6 text-slate-600">
+      Pre-releases are only available on JitPack. Add the repository to
+      <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">settings.gradle</code>, then declare the
+      dependency in your project’s
+      <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">build.gradle</code>.
+    </p>
+    <div class="mt-5 grid gap-6 md:grid-cols-2">
+      <div class="min-w-0">
+        <h4 class="text-sm font-medium">settings.gradle</h4>
+        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-5 text-sm leading-6"><code>dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
+}</code></pre>
+      </div>
+      <div class="min-w-0">
+        <h4 class="text-sm font-medium">build.gradle</h4>
+        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-5 text-sm leading-6"><code>dependencies {
+    implementation("com.github.logandhillon.logangamelib:logangamelib:&lt;version&gt;"`)
+    implementation("com.github.logandhillon.logangamelib:logangamelib-javafx:&lt;version&gt;"`)
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-slate-200 py-8">
+    <h2 class="text-sm font-semibold">Further reference</h2>
+    <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+      <li><a class="underline decoration-slate-300 underline-offset-4 hover:text-slate-950"
+             href="https://github.com/logandhillon/logangamelib">Source code</a></li>
+      <li><a class="underline decoration-slate-300 underline-offset-4 hover:text-slate-950"
+             href="https://github.com/logandhillon/logangamelib/blob/main/README.md">README</a></li>
+      <li><a class="underline decoration-slate-300 underline-offset-4 hover:text-slate-950"
+             href="https://github.com/logandhillon/logangamelib/blob/main/LICENSE">GPL-3.0 license</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="mx-auto max-w-5xl border-t border-slate-200 px-6 py-6 text-sm text-slate-500 sm:px-8">
+  <p>logangamelib · GPL-3.0</p>
+</footer>
+</body>
+</html>

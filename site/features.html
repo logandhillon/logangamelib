@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Core logangamelib APIs for scenes, entities, rendering, input, resources, UI, and packet encoding.">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>Core features — logangamelib</title>
+  <link rel="stylesheet" href="./dist.css">
+  <link rel="stylesheet" href="./vendor/highlight.min.css">
+</head>
+<body class="min-h-screen bg-stone-50 text-slate-900 antialiased">
+<header class="mx-auto flex max-w-5xl flex-col items-start gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+  <a class="font-semibold tracking-tight" href="./index.html">logangamelib</a>
+  <nav class="flex flex-wrap gap-5 text-sm text-slate-600" aria-label="Main navigation">
+    <a class="transition hover:text-slate-950" href="./features.html" aria-current="page">Features</a>
+    <a class="transition hover:text-slate-950" href="./index.html#modules">Modules</a>
+    <a class="transition hover:text-slate-950" href="./index.html#installation">Installation</a>
+    <a class="transition hover:text-slate-950" href="https://github.com/logandhillon/logangamelib">Source</a>
+  </nav>
+</header>
+
+<main class="mx-auto max-w-4xl px-6 sm:px-8">
+  <header class="border-b border-slate-200 py-12 sm:py-14">
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-5xl">Core features</h1>
+    <p class="mt-4 max-w-3xl text-base leading-7 text-slate-600">
+      The core module provides scene and entity lifecycle code, reusable game utilities, and platform-facing interfaces.
+      It does not create a window or implement rendering, input, audio, or network transport.
+    </p>
+  </header>
+
+  <section class="border-b border-slate-200 py-10 sm:py-12">
+    <h2 class="text-xl font-semibold tracking-tight">Scenes and entities</h2>
+    <div class="mt-5 grid gap-10">
+      <article class="min-w-0">
+        <div>
+          <h3 class="font-medium">Scene lifecycle and entity management</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            <code class="font-mono text-xs">GameScene</code> defines initialize, start, update, render, and stop phases.
+            Its <code class="font-mono text-xs">EntityManager</code> attaches entities to a scene, updates and renders
+            them, and supports removal, filtering, and deferred destruction.
+          </p>
+        </div>
+        <pre class="mt-4 min-w-0 overflow-x-auto rounded-lg bg-slate-900 p-5 text-sm leading-6"><code class="language-java">import com.logandhillon.logangamelib.api.render.Color;
+import com.logandhillon.logangamelib.api.render.Renderer;
+import com.logandhillon.logangamelib.entity.Entity;
+import com.logandhillon.logangamelib.scene.GameScene;
+
+final class Level extends GameScene&lt;Void&gt; {
+    @Override
+    protected void onStart() {
+        addEntity(new Player(16, 24));
+    }
+}
+
+final class Player extends Entity {
+    Player(float x, float y) {
+        super(x, y);
+    }
+
+    @Override
+    public void onUpdate(float dt) {
+        translate(60 * dt, 0);
+    }
+
+    @Override
+    protected void onRender(Renderer renderer, float x, float y) {
+        renderer.rect(x, y, 16, 16, Color.WHITE);
+    }
+
+    @Override
+    public void onDestroy() {}
+}</code></pre>
+      </article>
+      <article class="min-w-0">
+        <h3 class="font-medium">Collision and basic physics</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          Scene helpers perform axis-aligned rectangle collision checks and filtered entity queries.
+          <code class="font-mono text-xs">PhysicsEntity</code> applies gravity, terminal velocity, and basic
+          edge/ground collision handling. This is not a rigid-body or continuous-collision system.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-b border-slate-200 py-10 sm:py-12">
+    <h2 class="text-xl font-semibold tracking-tight">Input and UI</h2>
+    <div class="mt-5 grid gap-8">
+      <article class="min-w-0">
+        <h3 class="font-medium">Input events and subscriptions</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          The input contract covers key down, key up, typed characters, mouse down/up/click, move, and drag.
+          Events can be consumed; subscriptions can be closed individually or as a composite. A platform backend
+          must supply the actual input events.
+        </p>
+      </article>
+      <article class="min-w-0">
+        <h3 class="font-medium">Scene-based UI components</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          <code class="font-mono text-xs">UIScene</code> tracks clickable entities and dispatches pointer interaction.
+          Core includes buttons, text input, sliders, modal positioning, text, splash screens, and keyboard/mouse menu
+          navigation.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-b border-slate-200 py-10 sm:py-12">
+    <h2 class="text-xl font-semibold tracking-tight">Rendering and assets</h2>
+    <div class="mt-5 grid gap-8">
+      <article class="min-w-0">
+        <h3 class="font-medium">Backend-neutral rendering API</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          The <code class="font-mono text-xs">Renderer</code> contract describes clearing, drawing and tinting
+          textures, filling and stroking shapes, text, and clipping. Core defines the calls; a backend implements
+          them.
+        </p>
+      </article>
+      <article class="min-w-0">
+        <h3 class="font-medium">Resource and 2D graphics helpers</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          Configurable loaders and resource classes provide access to textures, audio, fonts, and text. Graphics
+          helpers include texture-atlas regions and tiles, frame-based animation sequences, parallax backgrounds,
+          and mutable 2D/3D float vectors.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-12">
+    <h2 class="text-xl font-semibold tracking-tight">Files and packet encoding</h2>
+    <div class="mt-5 grid gap-10">
+      <article class="min-w-0">
+        <h3 class="font-medium">Game paths and save files</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          <code class="font-mono text-xs">PathManager</code> resolves per-game storage paths from the configured
+          <code class="font-mono text-xs">LGL_BASE_PATH</code>. <code class="font-mono text-xs">SaveFileManager</code>
+          loads and writes Protocol Buffers messages and supports a default value when no save exists.
+        </p>
+      </article>
+      <article class="min-w-0">
+        <div>
+          <h3 class="font-medium">Typed packet framing</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            <code class="font-mono text-xs">PacketRegistry</code> maps enum packet types to codecs and encodes or
+            decodes payloads. Frames contain a four-byte payload length, a one-byte type, and the payload;
+            <code class="font-mono text-xs">PacketWriter</code> writes frames to an output stream. The core does not
+            provide sockets, a transport protocol, or a packet reader.
+          </p>
+        </div>
+        <pre class="mt-4 min-w-0 overflow-x-auto rounded-lg bg-slate-900 p-5 text-sm leading-6"><code class="language-java">import com.logandhillon.logangamelib.io.FramedPacket;
+import com.logandhillon.logangamelib.io.PacketCodec;
+import com.logandhillon.logangamelib.io.PacketRegistry;
+import java.nio.charset.StandardCharsets;
+
+enum PacketType {
+    CHAT
+}
+
+final class PacketExample {
+    static String roundTrip() {
+        var packets = new PacketRegistry&lt;&gt;(PacketType.class);
+        packets.setCodec(PacketType.CHAT, new PacketCodec&lt;String&gt;() {
+            public byte[] encode(String text) {
+                return text.getBytes(StandardCharsets.UTF_8);
+            }
+
+            public String decode(byte[] payload) {
+                return new String(payload, StandardCharsets.UTF_8);
+            }
+        });
+
+        byte[] frame = packets.encode(PacketType.CHAT, "hello").serialize();
+        FramedPacket&lt;PacketType&gt; packet = packets.parse(frame);
+        return packets.decode(packet);
+    }
+}</code></pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-t border-slate-200 py-8">
+    <h2 class="text-sm font-semibold">Related pages</h2>
+    <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+      <li><a class="underline decoration-slate-300 underline-offset-4 hover:text-slate-950"
+             href="./index.html#modules">Modules</a></li>
+      <li><a class="underline decoration-slate-300 underline-offset-4 hover:text-slate-950"
+             href="./index.html#installation">Installation</a></li>
+      <li><a class="underline decoration-slate-300 underline-offset-4 hover:text-slate-950"
+             href="https://github.com/logandhillon/logangamelib">Source code</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="mx-auto max-w-5xl border-t border-slate-200 px-6 py-6 text-sm text-slate-500 sm:px-8">
+  <p>logangamelib · GPL-3.0</p>
+</footer>
+<script src="./vendor/highlight.min.js" defer></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => hljs.highlightAll());
+</script>
+</body>
+</html>
