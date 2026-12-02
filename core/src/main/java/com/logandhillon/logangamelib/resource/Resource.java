@@ -26,8 +26,8 @@ public abstract class Resource<T> implements AutoCloseable, IResource<T> {
      * @throws FileNotFoundException if the file doesn't exist
      */
     public Resource(String path) throws FileNotFoundException {
-        this.stream = Resource.class.getResourceAsStream("/" + path);
-        this.url = Resource.class.getResource("/" + path);
+        this.stream = GameResources.getResourceAsStream("/" + path);
+        this.url = GameResources.getResource("/" + path);
         if (stream == null) throw new FileNotFoundException("Resource '" + path + "' not found");
     }
 

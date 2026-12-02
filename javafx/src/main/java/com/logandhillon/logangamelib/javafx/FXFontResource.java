@@ -1,5 +1,6 @@
 package com.logandhillon.logangamelib.javafx;
 
+import com.logandhillon.logangamelib.resource.GameResources;
 import com.logandhillon.logangamelib.resource.FontResource;
 import javafx.scene.text.Font;
 
@@ -31,7 +32,7 @@ public class FXFontResource implements FontResource {
         for (String file: files) {
             String path = folder + file;
 
-            try (InputStream font = FXFontResource.class.getResourceAsStream(path)) {
+            try (InputStream font = GameResources.getResourceAsStream(path)) {
                 if (font == null) throw new FontNotFoundException(path); // font didn't load? throw error
                 if (family == null) family = Font.loadFont(font, 0).getFamily(); // no family yet? define it
             } catch (IOException e) {
