@@ -1,6 +1,7 @@
 package com.logandhillon.logangamelib.javafx;
 
 import com.logandhillon.logangamelib.api.render.Texture;
+import com.logandhillon.logangamelib.resource.GameResources;
 import com.logandhillon.logangamelib.resource.ResourceLoader;
 import javafx.scene.image.Image;
 
@@ -17,7 +18,7 @@ public final class FXTextureLoader implements ResourceLoader<Texture> {
     @Override
     public Texture load(String path) {
         String classpath = path.startsWith("/") ? path : "/gfx/" + path;
-        try (InputStream stream = FXTextureLoader.class.getResourceAsStream(classpath)) {
+        try (InputStream stream = GameResources.getResourceAsStream(classpath)) {
             if (stream == null) throw new IllegalArgumentException("Texture resource not found: " + classpath);
             return new FXTexture(new Image(stream));
         } catch (IOException e) {

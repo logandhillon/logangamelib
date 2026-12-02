@@ -12,6 +12,7 @@ import com.logandhillon.logangamelib.engine.LGLGameHandler;
 import com.logandhillon.logangamelib.engine.LGLInitializationException;
 import com.logandhillon.logangamelib.entity.ui.SplashScreenEntity;
 import com.logandhillon.logangamelib.io.PathManager;
+import com.logandhillon.logangamelib.resource.GameResources;
 import com.logandhillon.logangamelib.resource.base.Colors;
 import com.logandhillon.logangamelib.scene.GameScene;
 import javafx.animation.FadeTransition;
@@ -112,6 +113,7 @@ public abstract class FXGameHandler<H extends FXGameHandler<H>> extends Applicat
     protected static void launchGame(
             Class<? extends Application> handler, Supplier<GameMeta> meta, Runnable bootstrap
     ) {
+        GameResources.configure(handler);
         AudioAssets.configure(new FXAudioLoader());
         TextureAssets.configure(new FXTextureLoader());
         meta.get().register();
