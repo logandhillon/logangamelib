@@ -72,7 +72,7 @@
 
   <section class="border-b border-slate-200 py-12 sm:py-14">
     <h2 class="text-xl font-semibold tracking-tight">Requirements</h2>
-    <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-3">
+    <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
       <div>
         <dt class="font-medium">Java</dt>
         <dd class="mt-1 text-slate-600">Java 21 or later.</dd>
@@ -91,23 +91,48 @@
       <h2 class="text-xl font-semibold tracking-tight">Installation</h2>
       <p class="mt-2 text-sm leading-6 text-slate-600">logangamelib can be added as a Java dependency from both
         <a class="underline hover:text-black" href="https://mvnrepository.com/repos/central">Maven Central</a>
-        and <a class="underline hover:text-black" href="https://jitpack.io/#logandhillon/logangamelib">JitPack</a>. Replace
+        and <a class="underline hover:text-black" href="https://jitpack.io/#logandhillon/logangamelib">JitPack</a>.
+        Replace
         <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">&lt;version&gt;</code> with the release you
-        want. Pre-release versions are only available on JitPack.</p>
+        want.</p>
     </div>
     <div class="mt-6 grid gap-6 md:grid-cols-2">
       <div>
         <h3 class="text-sm font-medium">Core API only</h3>
-        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-5 text-sm leading-6 text-slate-100"><code>dependencies {
+        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-5 text-sm leading-6"><code>dependencies {
     implementation("com.logandhillon:logangamelib:&lt;version&gt;")
 }</code></pre>
       </div>
       <div>
         <h3 class="text-sm font-medium">JavaFX backend</h3>
-        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-5 text-sm leading-6 text-slate-100"><code>dependencies {
+        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-5 text-sm leading-6"><code>dependencies {
     implementation("com.logandhillon:logangamelib-javafx:&lt;version&gt;")
 }</code></pre>
-        <p class="mt-2 text-xs leading-5 text-slate-500">The JavaFX artifact includes the core API as a dependency.</p>
+      </div>
+    </div>
+    <p class="mt-4 text-sm leading-6 text-slate-600">
+      Pre-releases are only available on JitPack. Add the repository to
+      <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">settings.gradle</code>, then declare the
+      dependency in your project’s
+      <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">build.gradle</code>.
+    </p>
+    <div class="mt-5 grid gap-6 md:grid-cols-2">
+      <div>
+        <h4 class="text-sm font-medium">settings.gradle</h4>
+        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-5 text-sm leading-6"><code>dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
+}</code></pre>
+      </div>
+      <div>
+        <h4 class="text-sm font-medium">build.gradle</h4>
+        <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-5 text-sm leading-6"><code>dependencies {
+    implementation("com.github.logandhillon.logangamelib:logangamelib:&lt;version&gt;"`)
+    implementation("com.github.logandhillon.logangamelib:logangamelib-javafx:&lt;version&gt;"`)
+}</code></pre>
       </div>
     </div>
   </section>
