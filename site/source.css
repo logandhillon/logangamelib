@@ -8,3 +8,10 @@ html {
 pre {
   max-width: 100%;
 }
+
+pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0;
+  background: transparent;
+}
