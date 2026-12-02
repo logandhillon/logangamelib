@@ -53,7 +53,9 @@ subprojects {
 
     mavenPublishing {
         publishToMavenCentral(true)
-        signAllPublications()
+        if (System.getenv('JITPACK') != 'true') {
+            signAllPublications()
+        }
 
         coordinates(
                 project.group.toString(),
